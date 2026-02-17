@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>กันดั้ม</title>
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine.js CDN -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-gray-100 p-10">
+
+<div x-data="gallery()" class="max-w-6xl mx-auto">
+
+  <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">
+    คอลเลคชัน กันดั้ม
+  </h1>
+
+  <!-- Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+    <template x-for="image in images" :key="image.id">
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition duration-300">
+
+        <img :src="image.url"
+             :alt="image.title"
+             class="w-full h-60 object-cover cursor-pointer"
+             @click="openModal(image)">
+
+        <div class="p-4">
+          <h2 class="text-lg font-semibold text-gray-700" x-text="image.title"></h2>
+          <p class="text-sm text-gray-500 mt-2" x-text="image.description"></p>
+        </div>
+
+      </div>
+    </template>
+
+  </div>
+
+  <!-- Modal -->
+  <div x-show="selected"
+       class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center"
+       x-transition>
+
+    <div class="bg-white rounded-2xl p-6 max-w-lg w-full relative">
+
+      <button @click="selected = null"
+              class="absolute top-3 right-3 text-gray-600 hover:text-red-500 text-xl">
+        ✕
+      </button>
+
+      <img :src="selected?.url"
+           class="w-full h-80 object-cover rounded-lg">
+
+      <h2 class="text-xl font-bold mt-4" x-text="selected?.title"></h2>
+      <p class="text-gray-600 mt-2" x-text="selected?.description"></p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function gallery() {
+  return {
+    selected: null,
+    images: [
+      {
+        id: 1,
+        title: "คอลเลคชัน 1",
+        description: "รายละเอียดสินค้า 1",
+        url: "images/cover01.jpg"
+      },
+      {
+        id: 2,
+        title: "คอลเลคชัน 2",
+        description: "รายละเอียดสินค้า 2",
+        url: "images/cover02.jpg"
+      },
+      {
+        id: 3,
+        title: "คอลเลคชัน 3",
+        description: "รายละเอียดสินค้า 3",
+        url: "images/cover03.jpg"
+      },
+      {
+        id: 4,
+        title: "คอลเลคชัน 4",
+        description: "รายละเอียดสินค้า 4",
+        url: "images/cover04.jpg"
+      },
+      {
+        id: 5,
+        title: "คอลเลคชัน 5",
+        description: "รายละเอียดสินค้า 5",
+        url: "images/cover05.jpg"
+      },
+      {
+        id: 6,
+        title: "คอลเลคชัน 6",
+        description: "รายละเอียดสินค้า 6",
+        url: "images/cover06.jpg"
+      },
+      {
+        id: 7,
+        title: "คอลเลคชัน 7",
+        description: "รายละเอียดสินค้า 7",
+        url: "images/cover07.jpg"
+      },
+      {
+        id: 8,
+        title: "คอลเลคชัน 8",
+        description: "รายละเอียดสินค้า 8",
+        url: "images/cover08.jpg"
+      },
+      {
+        id: 9,
+        title: "คอลเลคชัน 9",
+        description: "รายละเอียดสินค้า 9",
+        url: "images/cover09.jpg"
+      }
+    ],
+    openModal(image) {
+      this.selected = image
+    }
+  }
+}
+</script>
+
+</body>
+</html>
